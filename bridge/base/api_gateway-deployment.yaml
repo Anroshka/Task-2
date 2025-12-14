@@ -1,0 +1,41 @@
+#! api_gateway-deployment.yaml
+# Generated code, do not edit
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+    name: api-gateway
+    namespace: 2-task
+    labels:
+        com.docker.compose.project: 2-task
+        com.docker.compose.service: api_gateway
+spec:
+    replicas: 1
+    selector:
+        matchLabels:
+            com.docker.compose.project: 2-task
+            com.docker.compose.service: api_gateway
+    strategy:
+        type: Recreate
+    template:
+        metadata:
+            labels:
+                com.docker.compose.project: 2-task
+                com.docker.compose.service: api_gateway
+                com.docker.compose.network.app-network: "true"
+        spec:
+            containers:
+                - name: api-gateway
+                  image: 2-task-api_gateway
+                  imagePullPolicy: IfNotPresent
+                  env:
+                    - name: JWT_SECRET
+                      value: "super_secret_jwt_key_change_me_in_prod"
+                    - name: PORT
+                      value: "3000"
+                    - name: SERVICE_ORDERS_URL
+                      value: "http://service_orders:3002"
+                    - name: SERVICE_USERS_URL
+                      value: "http://service_users:3001"
+                  ports:
+                    - name: api-gatewa-3000
+                      containerPort: 3000

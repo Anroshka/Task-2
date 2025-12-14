@@ -1,0 +1,24 @@
+#! app-network-network-policy.yaml
+# Generated code, do not edit
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+    name: app-network-network-policy
+    namespace: 2-task
+spec:
+    podSelector:
+        matchLabels:
+            com.docker.compose.network.app-network: "true"
+    policyTypes:
+        - Ingress
+        - Egress
+    ingress:
+        - from:
+            - podSelector:
+                matchLabels:
+                    com.docker.compose.network.app-network: "true"
+    egress:
+        - to:
+            - podSelector:
+                matchLabels:
+                    com.docker.compose.network.app-network: "true"

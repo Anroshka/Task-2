@@ -1,0 +1,21 @@
+#! service_orders-service.yaml
+# Generated code, do not edit
+apiVersion: v1
+kind: Service
+metadata:
+    name: service-orders-published
+    namespace: 2-task
+    labels:
+        com.docker.compose.project: 2-task
+        com.docker.compose.service: service_orders
+spec:
+    selector:
+        com.docker.compose.project: 2-task
+        com.docker.compose.service: service_orders
+    ports:
+        - name: service-or-3002
+          port: 3002
+          protocol: TCP
+          targetPort: service-or-3002
+
+# check if there is at least one published port

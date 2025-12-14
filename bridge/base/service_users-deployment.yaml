@@ -1,0 +1,39 @@
+#! service_users-deployment.yaml
+# Generated code, do not edit
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+    name: service-users
+    namespace: 2-task
+    labels:
+        com.docker.compose.project: 2-task
+        com.docker.compose.service: service_users
+spec:
+    replicas: 1
+    selector:
+        matchLabels:
+            com.docker.compose.project: 2-task
+            com.docker.compose.service: service_users
+    strategy:
+        type: Recreate
+    template:
+        metadata:
+            labels:
+                com.docker.compose.project: 2-task
+                com.docker.compose.service: service_users
+                com.docker.compose.network.app-network: "true"
+        spec:
+            containers:
+                - name: service-users
+                  image: 2-task-service_users
+                  imagePullPolicy: IfNotPresent
+                  env:
+                    - name: DATABASE_URL
+                      value: "postgresql://postgres:postgres@postgres:5432/task_platform?schema=users"
+                    - name: JWT_SECRET
+                      value: "super_secret_jwt_key_change_me_in_prod"
+                    - name: PORT
+                      value: "3001"
+                  ports:
+                    - name: service-us-3001
+                      containerPort: 3001

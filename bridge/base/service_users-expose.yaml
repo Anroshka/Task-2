@@ -1,0 +1,18 @@
+#! service_users-expose.yaml
+# Generated code, do not edit
+apiVersion: v1
+kind: Service
+metadata:
+    name: service-users
+    namespace: 2-task
+    labels:
+        com.docker.compose.project: 2-task
+        com.docker.compose.service: service_users
+spec:
+    selector:
+        com.docker.compose.project: 2-task
+        com.docker.compose.service: service_users
+    ports:
+        - name: service-us-3001
+          port: 3001
+          targetPort: service-us-3001

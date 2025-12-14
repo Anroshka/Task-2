@@ -1,0 +1,8 @@
+#! 0-2-task-namespace.yaml
+# Generated code, do not edit
+apiVersion: v1
+kind: Namespace
+metadata:
+    name: 2-task
+    labels:
+        com.docker.compose.project: 2-task

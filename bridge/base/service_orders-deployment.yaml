@@ -1,0 +1,41 @@
+#! service_orders-deployment.yaml
+# Generated code, do not edit
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+    name: service-orders
+    namespace: 2-task
+    labels:
+        com.docker.compose.project: 2-task
+        com.docker.compose.service: service_orders
+spec:
+    replicas: 1
+    selector:
+        matchLabels:
+            com.docker.compose.project: 2-task
+            com.docker.compose.service: service_orders
+    strategy:
+        type: Recreate
+    template:
+        metadata:
+            labels:
+                com.docker.compose.project: 2-task
+                com.docker.compose.service: service_orders
+                com.docker.compose.network.app-network: "true"
+        spec:
+            containers:
+                - name: service-orders
+                  image: 2-task-service_orders
+                  imagePullPolicy: IfNotPresent
+                  env:
+                    - name: DATABASE_URL
+                      value: "postgresql://postgres:postgres@postgres:5432/task_platform?schema=orders"
+                    - name: JWT_SECRET
+                      value: "super_secret_jwt_key_change_me_in_prod"
+                    - name: PORT
+                      value: "3002"
+                    - name: SERVICE_USERS_URL
+                      value: "http://service_users:3001"
+                  ports:
+                    - name: service-or-3002
+                      containerPort: 3002

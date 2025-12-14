@@ -1,0 +1,73 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: task_platform_db
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "${POSTGRES_USER}", "-d", "${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - app-network
+
+  api_gateway:
+    build: ./api_gateway
+    container_name: api_gateway
+    ports:
+      - "${PORT_GATEWAY}:${PORT_GATEWAY}"
+    environment:
+      - PORT=${PORT_GATEWAY}
+      - SERVICE_USERS_URL=${SERVICE_USERS_URL}
+      - SERVICE_ORDERS_URL=${SERVICE_ORDERS_URL}
+      - JWT_SECRET=${JWT_SECRET}
+    depends_on:
+      - service_users
+      - service_orders
+    networks:
+      - app-network
+
+  service_users:
+    build: ./service_users
+    container_name: service_users
+    ports:
+      - "${PORT_USERS}:${PORT_USERS}"
+    environment:
+      - PORT=${PORT_USERS}
+      - DATABASE_URL=${DATABASE_URL_USERS}
+      - JWT_SECRET=${JWT_SECRET}
+    depends_on:
+      - postgres
+    networks:
+      - app-network
+
+  service_orders:
+    build: ./service_orders
+    container_name: service_orders
+    ports:
+      - "${PORT_ORDERS}:${PORT_ORDERS}"
+    environment:
+      - PORT=${PORT_ORDERS}
+      - DATABASE_URL=${DATABASE_URL_ORDERS}
+      - JWT_SECRET=${JWT_SECRET}
+      - SERVICE_USERS_URL=${SERVICE_USERS_URL}
+    depends_on:
+      - postgres
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
+
+volumes:
+  postgres_data:

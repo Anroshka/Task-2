@@ -1,0 +1,11 @@
+#! service_orders-service.yaml
+# Generated code, do not edit
+apiVersion: v1
+kind: Service
+metadata:
+    name: service-orders-published
+    namespace: 2-task
+spec:
+    type: LoadBalancer
+
+# check if there is at least one published port

@@ -1,0 +1,20 @@
+#! kustomization.yaml
+# Generated code, do not edit
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+    - 0-2-task-namespace.yaml
+    - api_gateway-deployment.yaml
+    - api_gateway-expose.yaml
+    - api_gateway-service.yaml
+    - app-network-network-policy.yaml
+    - postgres-deployment.yaml
+    - postgres-expose.yaml
+    - postgres-postgres_data-persistentVolumeClaim.yaml
+    - postgres-service.yaml
+    - service_orders-deployment.yaml
+    - service_orders-expose.yaml
+    - service_orders-service.yaml
+    - service_users-deployment.yaml
+    - service_users-expose.yaml
+    - service_users-service.yaml

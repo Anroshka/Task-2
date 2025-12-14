@@ -1,0 +1,45 @@
+### 1. Регистрация пользователя
+# Создаем пользователя и получаем его ID
+POST http://localhost:3000/v1/users/register
+Content-Type: application/json
+
+{
+  "email": "user@example.com",
+  "password": "password123",
+  "name": "Alex Developer"
+}
+
+### 2. Логин (Получение токена)
+# Отправляем логин/пароль, в ответ получаем токен.
+# Скопируй токен из ответа для следующих запросов!
+POST http://localhost:3000/v1/users/login
+Content-Type: application/json
+
+{
+  "email": "user@example.com",
+  "password": "password123"
+}
+
+### 3. Профиль пользователя
+# Замени <YOUR_TOKEN> на токен, полученный в шаге 2
+GET http://localhost:3000/v1/users/me
+Authorization: Bearer <YOUR_TOKEN>
+
+### 4. Создание заказа
+# Замени <YOUR_TOKEN> на токен
+POST http://localhost:3000/v1/orders
+Authorization: Bearer <YOUR_TOKEN>
+Content-Type: application/json
+
+{
+  "items": [
+    { "product": "Laptop", "quantity": 1 },
+    { "product": "Mouse", "quantity": 2 }
+  ],
+  "total_amount": 1500
+}
+
+### 5. Список заказов
+# Замени <YOUR_TOKEN> на токен
+GET http://localhost:3000/v1/orders
+Authorization: Bearer <YOUR_TOKEN>
